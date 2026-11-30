@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CitaSalud Perú - Wireframe de Alta Fidelidad v01</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (según Style Guide sección 02) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#00C8B3',
+              primaryDark: '#00A896',
+              primaryLight: '#E6FAF8',
+              secondary: '#F2994A',
+              secondaryLight: '#FEF4EB',
+            },
+            status: {
+              info: '#2F80ED',
+              confirmed: '#27AE60',
+              pending: '#E2B93B',
+              error: '#EB5757',
+            },
+            neutral: {
+              black1: '#000000',
+              black2: '#1D1D1D',
+              black3: '#282828',
+              gray1: '#333333',
+              gray2: '#4F4F4F',
+              gray3: '#828282',
+              gray4: '#BDBDBD',
+              gray5: '#E0E0E0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F1F5F9;
+      color: #1D1D1D;
+    }
+    /* Estilo de marco de dispositivo móvil 375x812 */
+    .phone-frame {
+      width: 360px;
+      min-height: 740px;
+      background: #FFFFFF;
+      border-radius: 36px;
+      border: 8px solid #1D1D1D;
+      box-shadow: 0 20px 45px -12px rgba(29, 29, 29, 0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      flex-shrink: 0;
+    }
+    /* Fondo de grilla estilo Figma */
+    .figma-canvas {
+      background-color: #F4F5F7;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    /* Barra de desplazamiento personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E2E8F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+    @keyframes pulse-border {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 200, 179, 0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(0, 200, 179, 0); }
+    }
+    .active-card-ring {
+      animation: pulse-border 2.5s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra Superior de Control del Prototipo / Entrega Académica -->
+  <header class="bg-white border-b border-neutral-gray5 px-4 sm:px-6 py-3 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      <!-- Identidad del Proyecto -->
+      <div class="flex items-center gap-3">
+        <!-- Logo SVG fiel al Style Guide 1.1 -->
+        <div class="flex items-center gap-2">
+          <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="10" width="32" height="32" rx="7" stroke="#00C8B3" stroke-width="3.5" fill="#FFFFFF"/>
+            <path d="M13 6V13M27 6V13" stroke="#00C8B3" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M20 20V32M14 26H26" stroke="#00C8B3" stroke-width="4" stroke-linecap="round"/>
+            <path d="M14 26H17.5L19 22.5L21 29.5L22.5 26H26" stroke="#F2994A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="27" y="4" width="17" height="13" rx="5" fill="#F2994A"/>
+            <circle cx="32.5" cy="10.5" r="1.3" fill="white"/>
+            <circle cx="35.5" cy="10.5" r="1.3" fill="white"/>
+            <circle cx="38.5" cy="10.5" r="1.3" fill="white"/>
+          </svg>
+          <div>
+            <div class="flex items-baseline gap-1">
+              <span class="font-extrabold text-lg tracking-tight text-neutral-black2">CitaSalud</span>
+              <span class="bg-brand-secondary text-white text-[11px] font-bold px-2 py-0.5 rounded-full">Perú</span>
+            </div>
+            <p class="text-[11px] text-neutral-gray3 font-medium">Wireframe de Alta Fidelidad (v01) · Actividad 21 — Equipo 10</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selector de Modo de Visualización -->
+      <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-neutral-gray5">
+        <button id="btn-mode-flow" onclick="switchMode('flow')" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-brand-primary text-white shadow-sm">
+          <i data-lucide="git-commit-horizontal" class="w-4 h-4"></i>
+          <span>Lienzo Completo</span>
+        </button>
+        <button id="btn-mode-interactive" onclick="switchMode('interactive')" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-neutral-gray2 hover:text-neutral-black2">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span>Prototipo Interactivo Móvil</span>
+        </button>
+      </div>
+
+      <!-- Indicador Style Guide -->
+      <div class="hidden xl:flex items-center gap-3 text-xs text-neutral-gray2">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-brand-primary inline-block"></span> #00C8B3</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-brand-secondary inline-block"></span> #F2994A</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-status-confirmed inline-block"></span> #27AE60</span>
+        <span class="px-2 py-1 bg-slate-100 rounded-md font-medium border border-neutral-gray5">Fuente: Inter</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Mensaje de Notificación (Reemplaza alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-neutral-black2 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 border border-neutral-gray2 max-w-sm">
+      <div id="toast-icon" class="w-8 h-8 rounded-full bg-brand-primary/20 text-brand-primary flex items-center justify-center flex-shrink-0">
+        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <p id="toast-title" class="text-xs font-bold text-white">Acción completada</p>
+        <p id="toast-msg" class="text-[11px] text-slate-300 mt-0.5">Mensaje informativo del sistema.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODO 1: LIENZO COMPLETO TIPO FIGMA + AUTOFLOW (6 PANTALLAS EN FLUJO)   -->
+  <!-- ===================================================================== -->
+  <main id="view-flow" class="flex-1 figma-canvas overflow-x-auto p-6 sm:p-10">
+    <div class="max-w-[2650px] mx-auto">
+      <!-- Encabezado del Lienzo Figma -->
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white/90 backdrop-blur px-5 py-3.5 rounded-2xl border border-neutral-gray5 shadow-sm max-w-5xl">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary">Figma Canvas · Flujo Crítico v01</span>
+          <h1 class="text-lg font-bold text-neutral-black2">Arquitectura de Pantallas y Navegación Omnicanal — CitaSalud Perú</h1>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-neutral-gray2">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-primary"></span> Flujo Principal (Reserva)</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-secondary"></span> Canal Omnicanal (WhatsApp)</span>
+          <span class="bg-brand-primaryLight text-brand-primaryDark font-semibold px-2.5 py-1 rounded-lg">Grid Móvil: 360px · Inter</span>
+        </div>
+      </div>
+
+      <!-- Contenedor Horizontal de Pantallas + Conectores Autoflow -->
+      <div class="flex items-start gap-4 pb-8 min-w-max">
+
+        <!-- ==================== PANTALLA 01 ==================== -->
+        <div class="flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-bold text-neutral-gray2 flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-md bg-neutral-black2 text-white text-[11px] flex items-center justify-center">01</span>
+              Validación RENIEC / SUSALUD
+            </span>
+            <span class="text-[10px] font-medium text-neutral-gray3">360 × 740</span>
+          </div>
+
+          <div class="phone-frame">
+            <!-- Status Bar -->
+            <div class="bg-white px-6 pt-3 pb-2 flex justify-between items-center text-[11px] font-semibold text-neutral-black2">
+              <span>9:41</span>
+              <div class="w-20 h-4 bg-neutral-black2 rounded-full"></div>
+              <div class="flex items-center gap-1">
+                <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                <i data-lucide="battery-full" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+
+            <!-- Contenido Pantalla 01 -->
+            <div class="flex-1 px-5 py-4 flex flex-col justify-between bg-white">
+              <div>
+                <!-- Logo Centrado -->
+                <div class="flex flex-col items-center text-center mt-2 mb-5">
+                  <svg width="54" height="54" viewBox="0 0 48 48" fill="none">
+                    <rect x="4" y="10" width="32" height="32" rx="7" stroke="#00C8B3" stroke-width="3.5" fill="#FFFFFF"/>
+                    <path d="M13 6V13M27 6V13" stroke="#00C8B3" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M20 20V32M14 26H26" stroke="#00C8B3" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M14 26H17.5L19 22.5L21 29.5L22.5 26H26" stroke="#F2994A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="27" y="4" width="17" height="13" rx="5" fill="#F2994A"/>
+                    <circle cx="32.5" cy="10.5" r="1.3" fill="white"/>
+                    <circle cx="35.5" cy="10.5" r="1.3" fill="white"/>
+                    <circle cx="38.5" cy="10.5" r="1.3" fill="white"/>
+                  </svg>
+                  <div class="flex items-center gap-1.5 mt-2">
+                    <span class="text-2xl font-extrabold text-neutral-black2 tracking-tight">CitaSalud</span>
+                    <span class="bg-brand-secondary text-white text-xs font-bold px-2.5 py-0.5 rounded-full">Perú</span>
+                  </div>
+                  <p class="text-xs text-neutral-gray3 mt-1">Red Pública de Salud · EsSalud / MINSA</p>
+                </div>
+
+                <!-- Título -->
+                <div class="mb-4">
+                  <h2 class="text-lg font-bold text-neutral-black2 leading-tight">Ingresa a tu portal de citas</h2>
+                  <p class="text-xs text-neutral-gray3 mt-1">Validación automática en tiempo real con padrón RENIEC y SUSALUD.</p>
+                </div>
+
+                <!-- Formulario (Style Guide 06) -->
+                <div class="space-y-3.5">
+                  <div>
+                    <label class="block text-xs font-semibold text-neutral-gray1 mb-1">Tipo de documento</label>
+                    <div class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-gray5 bg-slate-50 text-xs font-medium text-neutral-black2 flex justify-between items-center">
+                      <span>DNI - Documento Nacional de Identidad</span>
+                      <i data-lucide="chevron-down" class="w-4 h-4 text-neutral-gray3"></i>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-neutral-gray1 mb-1">Número de DNI</label>
+                    <div class="w-full px-3.5 py-2.5 rounded-xl border-2 border-status-confirmed bg-white text-sm font-bold text-neutral-black2 flex justify-between items-center">
+                      <span>45781234</span>
+                      <span class="text-[10px] font-semibold text-status-confirmed bg-green-50 px-2 py-0.5 rounded-md flex items-center gap-1">
+                        <i data-lucide="check" class="w-3 h-3"></i> Válido
+                      </span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-neutral-gray1 mb-1">Asegurado identificado</label>
+                    <div class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-gray5 bg-slate-50 text-xs font-semibold text-neutral-gray1 flex items-center gap-2">
+                      <i data-lucide="user-check" class="w-4 h-4 text-brand-primary"></i>
+                      <span>Juan Carlos Pérez Gómez</span>
+                    </div>
+                  </div>
+
+                  <!-- Switch Recordatorios (Style Guide 07) -->
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="text-xs text-neutral-gray2 font-medium">Recibir alertas por WhatsApp</span>
+                    <div class="w-10 h-5 bg-brand-primary rounded-full relative flex items-center px-0.5">
+                      <div class="w-4 h-4 bg-white rounded-full translate-x-5 shadow"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Botón Principal -->
+              <div class="pt-4">
+                <button onclick="showToast('Identidad Validada', 'Asegurado activo en EsSalud Cusco.')" class="w-full bg-brand-primary hover:bg-brand-primaryDark text-white font-bold text-sm py-3.5 rounded-xl shadow-md shadow-brand-primary/25 flex items-center justify-center gap-2 transition">
+                  <span>Validar Identidad y Seguro</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <p class="text-[10px] text-center text-neutral-gray3 mt-2.5 flex items-center justify-center gap-1">
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-primary"></i>
+                  Interoperabilidad segura SUSALUD · Cusco
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FLECHA AUTOFLOW 1 -> 2 -->
+        <div class="self-center flex flex-col items-center px-1 mt-8">
+          <span class="text-[10px] font-bold bg-white text-brand-primaryDark border border-brand-primary px-2 py-0.5 rounded-full mb-1.5 shadow-sm whitespace-nowrap">Tap: Validar DNI</span>
+          <svg width="72" height="24" viewBox="0 0 72 24" fill="none">
+            <circle cx="5" cy="12" r="4" fill="#00C8B3"/>
+            <path d="M9 12H64" stroke="#00C8B3" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <path d="M59 6L67 12L59 18" stroke="#00C8B3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- ==================== PANTALLA 02 ==================== -->
+        <div class="flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-bold text-neutral-gray2 flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-md bg-neutral-black2 text-white text-[11px] flex items-center justify-center">02</span>
+              Dashboard Asegurado
+            </span>
+            <span class="text-[10px] font-medium text-neutral-gray3">360 × 740</span>
+          </div>
+
+          <div class="phone-frame">
+            <!-- Status Bar -->
+            <div class="bg-white px-6 pt-3 pb-2 flex justify-between items-center text-[11px] font-semibold text-neutral-black2">
+              <span>9:42</span>
+              <div class="w-20 h-4 bg-neutral-black2 rounded-full"></div>
+              <div class="flex items-center gap-1">
+                <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                <i data-lucide="battery-full" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+
+            <!-- Header App -->
+            <div class="px-5 py-2.5 bg-white flex items-center justify-between border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-brand-primary text-white font-bold text-xs flex items-center justify-center">JC</div>
+                <div>
+                  <p class="text-[11px] text-neutral-gray3">Bienvenido,</p>
+                  <h3 class="text-sm font-bold text-neutral-black2 leading-none">Hola, Juan Carlos</h3>
+                </div>
+              </div>
+              <div class="relative p-2 rounded-full bg-slate-50 border border-neutral-gray5">
+                <i data-lucide="bell" class="w-4 h-4 text-neutral-gray1"></i>
+                <span class="w-2 h-2 rounded-full bg-brand-secondary absolute top-1.5 right-1.5"></span>
+              </div>
+            </div>
+
+            <!-- Contenido Dashboard -->
+            <div class="flex-1 px-5 py-3.5 space-y-3.5 bg-slate-50/70 overflow-y-auto">
+              <!-- Tarjeta Acreditación SUSALUD Activa (#27AE60) -->
+              <div class="bg-status-confirmed text-white p-3.5 rounded-2xl shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">Seguro EsSalud: ACTIVO</span>
+                  <i data-lucide="badge-check" class="w-4 h-4 text-white"></i>
+                </div>
+                <p class="text-xs font-bold mt-1">H. N. Adolfo Guevara Velasco</p>
+                <p class="text-[11px] text-green-100">Red Asistencial Cusco · DNI 45781234</p>
+              </div>
+
+              <!-- Banner Hero (Adaptado de Style Guide 11) -->
+              <div class="bg-gradient-to-r from-brand-primary to-teal-500 text-white p-4 rounded-2xl relative overflow-hidden shadow-sm">
+                <div class="relative z-10 max-w-[78%]">
+                  <h4 class="font-bold text-sm leading-snug">Cuida tu salud sin colas presenciales</h4>
+                  <p class="text-[11px] text-teal-50 mt-1">Elige especialidad, médico y confirma en 3 pasos.</p>
+                  <button onclick="showToast('Nueva Cita', 'Iniciando flujo de reserva médica...')" class="mt-2.5 bg-brand-secondary text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow">
+                    Agendar cita ahora
+                  </button>
+                </div>
+                <i data-lucide="calendar-heart" class="w-16 h-16 text-white/20 absolute -right-2 -bottom-2"></i>
+              </div>
+
+              <!-- Accesos Rápidos (3 módulos clave) -->
+              <div>
+                <p class="text-xs font-bold text-neutral-gray1 mb-2">Servicios disponibles</p>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="bg-white p-2.5 rounded-xl border-2 border-brand-primary text-center shadow-sm">
+                    <div class="w-8 h-8 rounded-lg bg-brand-primaryLight text-brand-primary mx-auto flex items-center justify-center mb-1">
+                      <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                    </div>
+                    <p class="text-[11px] font-bold text-neutral-black2 leading-tight">Agendar Cita</p>
+                  </div>
+                  <div class="bg-white p-2.5 rounded-xl border border-neutral-gray5 text-center">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-status-info mx-auto flex items-center justify-center mb-1">
+                      <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                    </div>
+                    <p class="text-[11px] font-semibold text-neutral-gray1 leading-tight">Mis Citas</p>
+                  </div>
+                  <div class="bg-white p-2.5 rounded-xl border border-neutral-gray5 text-center">
+                    <div class="w-8 h-8 rounded-lg bg-brand-secondaryLight text-brand-secondary mx-auto flex items-center justify-center mb-1">
+                      <i data-lucide="clock" class="w-4 h-4"></i>
+                    </div>
+                    <p class="text-[11px] font-semibold text-neutral-gray1 leading-tight">Lista Espera</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Próxima Cita (Tarjeta Style Guide 11) -->
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <p class="text-xs font-bold text-neutral-gray1">Próxima cita programada</p>
+                  <span class="text-[10px] font-semibold text-brand-primary">Ver todas</span>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-neutral-gray5 shadow-sm flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] font-bold text-status-confirmed bg-green-50 px-2 py-0.5 rounded">Confirmada</span>
+                    <p class="text-xs font-bold text-neutral-black2 mt-1">Medicina General</p>
+                    <p class="text-[11px] text-neutral-gray3">Dra. Laura Ruiz · 04 Dic, 09:00 AM</p>
+                  </div>
+                  <span class="bg-brand-primary text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Ver QR</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Nav -->
+            <div class="bg-white border-t border-neutral-gray5 px-6 py-2.5 flex justify-between items-center text-[10px] font-semibold">
+              <div class="flex flex-col items-center text-brand-primary">
+                <i data-lucide="home" class="w-4 h-4 mb-0.5"></i>
+                <span>Inicio</span>
+              </div>
+              <div class="flex flex-col items-center text-neutral-gray3">
+                <i data-lucide="calendar" class="w-4 h-4 mb-0.5"></i>
+                <span>Citas</span>
+              </div>
+              <div class="flex flex-col items-center text-neutral-gray3">
+                <i data-lucide="message-circle" class="w-4 h-4 mb-0.5"></i>
+                <span>Avisos</span>
+              </div>
+              <div class="flex flex-col items-center text-neutral-gray3">
+                <i data-lucide="user" class="w-4 h-4 mb-0.5"></i>
+                <span>Perfil</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FLECHA AUTOFLOW 2 -> 3 -->
+        <div class="self-center flex flex-col items-center px-1 mt-8">
+          <span class="text-[10px] font-bold bg-white text-brand-primaryDark border border-brand-primary px-2 py-0.5 rounded-full mb-1.5 shadow-sm whitespace-nowrap">Tap: Agendar Cita</span>
+          <svg width="72" height="24" viewBox="0 0 72 24" fill="none">
+            <circle cx="5" cy="12" r="4" fill="#00C8B3"/>
+            <path d="M9 12H64" stroke="#00C8B3" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <path d="M59 6L67 12L59 18" stroke="#00C8B3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- ==================== PANTALLA 03 ==================== -->
+        <div class="flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-bold text-neutral-gray2 flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-md bg-neutral-black2 text-white text-[11px] flex items-center justify-center">03</span>
+              Especialidad y Horario
+            </span>
+            <span class="text-[10px] font-medium text-neutral-gray3">360 × 740</span>
+          </div>
+
+          <div class="phone-frame">
+            <!-- Status Bar -->
+            <div class="bg-white px-6 pt-3 pb-2 flex justify-between items-center text-[11px] font-semibold text-neutral-black2">
+              <span>9:43</span>
+              <div class="w-20 h-4 bg-neutral-black2 rounded-full"></div>
+              <div class="flex items-center gap-1">
+                <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                <i data-lucide="battery-full" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+
+            <!-- App Bar -->
+            <div class="px-5 py-2.5 bg-white border-b border-slate-100 flex items-center gap-3">
+              <div class="w-7 h-7 rounded-lg border border-neutral-gray5 flex items-center justify-center text-neutral-gray1">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-bold text-neutral-black2">Reservar Cita Médica</h3>
+            </div>
+
+            <!-- Stepper (Style Guide 09: Pasos de reserva) -->
+            <div class="px-5 py-2.5 bg-slate-50 border-b border-neutral-gray5">
+              <div class="flex items-center justify-between text-[11px] font-semibold mb-1.5">
+                <span class="text-brand-primary">1. Servicio</span>
+                <span class="text-brand-primary">2. Horario</span>
+                <span class="text-neutral-gray3">3. Confirmar</span>
+              </div>
+              <div class="w-full h-1.5 bg-neutral-gray5 rounded-full overflow-hidden">
+                <div class="w-2/3 h-full bg-brand-primary rounded-full"></div>
+              </div>
+            </div>
+
+            <!-- Contenido Selección -->
+            <div class="flex-1 px-5 py-3 space-y-3 bg-white overflow-y-auto">
+              <!-- Selector Especialidad -->
+              <div>
+                <label class="block text-[11px] font-bold text-neutral-gray1 mb-1">Especialidad médica</label>
+                <div class="flex gap-1.5 overflow-x-auto pb-1">
+                  <span class="bg-brand-primary text-white text-[11px] font-bold px-3 py-1.5 rounded-full whitespace-nowrap">Cardiología</span>
+                  <span class="bg-slate-100 text-neutral-gray2 text-[11px] font-medium px-3 py-1.5 rounded-full whitespace-nowrap">Med. General</span>
+                  <span class="bg-slate-100 text-neutral-gray2 text-[11px] font-medium px-3 py-1.5 rounded-full whitespace-nowrap">Pediatría</span>
+                </div>
+              </div>
+
+              <!-- Mini Calendario (Style Guide 07) -->
+              <div class="p-3 rounded-xl border border-neutral-gray5 bg-slate-50/60">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-xs font-bold text-brand-primary">Noviembre 2026</span>
+                  <div class="flex gap-1 text-neutral-gray2">
+                    <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                  </div>
+                </div>
+                <div class="grid grid-cols-7 text-center text-[10px] font-bold text-brand-primary mb-1">
+                  <span>D</span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span>
+                </div>
+                <div class="grid grid-cols-7 text-center text-[11px] gap-y-1 text-neutral-gray1">
+                  <span class="text-neutral-gray4">22</span>
+                  <span>23</span>
+                  <span>24</span>
+                  <span>25</span>
+                  <span>26</span>
+                  <span>27</span>
+                  <span class="w-6 h-6 mx-auto rounded-full bg-brand-primary text-white font-bold flex items-center justify-center shadow-sm">28</span>
+                  <span class="text-neutral-gray4">29</span>
+                  <span>30</span>
+                  <span class="text-neutral-gray4">1</span>
+                  <span class="text-neutral-gray4">2</span>
+                  <span class="text-neutral-gray4">3</span>
+                  <span class="text-neutral-gray4">4</span>
+                  <span class="text-neutral-gray4">5</span>
+                </div>
+              </div>
+
+              <!-- Tarjeta Médico + Horarios -->
+              <div class="p-3.5 rounded-2xl border-2 border-brand-primary bg-white shadow-sm">
+                <div class="flex items-center gap-3 mb-2.5">
+                  <div class="w-10 h-10 rounded-full bg-teal-100 text-brand-primaryDark font-extrabold text-xs flex items-center justify-center">RF</div>
+                  <div>
+                    <p class="text-xs font-bold text-neutral-black2">Dr. Roberto Flores</p>
+                    <p class="text-[11px] text-neutral-gray3">Cardiología · Consultorio 204</p>
+                  </div>
+                </div>
+                <p class="text-[10px] font-bold text-neutral-gray2 uppercase mb-1.5">Turnos disponibles (Sáb 28 Nov):</p>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button onclick="showToast('Turno Seleccionado', '08:30 AM bloqueado por 3 minutos.')" class="bg-brand-primary text-white text-[11px] font-bold py-2 rounded-lg shadow-sm">08:30 AM</button>
+                  <button class="border border-brand-primary text-brand-primary text-[11px] font-semibold py-2 rounded-lg">09:00 AM</button>
+                  <button class="border border-neutral-gray5 text-neutral-gray2 text-[11px] font-medium py-2 rounded-lg">10:30 AM</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pie Acción -->
+            <div class="p-4 bg-white border-t border-neutral-gray5">
+              <button class="w-full bg-brand-primary text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5">
+                <span>Continuar con 08:30 AM</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FLECHA AUTOFLOW 3 -> 4 -->
+        <div class="self-center flex flex-col items-center px-1 mt-8">
+          <span class="text-[10px] font-bold bg-white text-brand-primaryDark border border-brand-primary px-2 py-0.5 rounded-full mb-1.5 shadow-sm whitespace-nowrap">Tap: 08:30 AM</span>
+          <svg width="72" height="24" viewBox="0 0 72 24" fill="none">
+            <circle cx="5" cy="12" r="4" fill="#00C8B3"/>
+            <path d="M9 12H64" stroke="#00C8B3" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <path d="M59 6L67 12L59 18" stroke="#00C8B3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- ==================== PANTALLA 04 ==================== -->
+        <div class="flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-bold text-neutral-gray2 flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-md bg-neutral-black2 text-white text-[11px] flex items-center justify-center">04</span>
+              Resumen y Bloqueo (3 min)
+            </span>
+            <span class="text-[10px] font-medium text-neutral-gray3">360 × 740</span>
+          </div>
+
+          <div class="phone-frame">
+            <!-- Status Bar -->
+            <div class="bg-white px-6 pt-3 pb-2 flex justify-between items-center text-[11px] font-semibold text-neutral-black2">
+              <span>9:44</span>
+              <div class="w-20 h-4 bg-neutral-black2 rounded-full"></div>
+              <div class="flex items-center gap-1">
+                <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                <i data-lucide="battery-full" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+
+            <!-- App Bar -->
+            <div class="px-5 py-2.5 bg-white border-b border-slate-100 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-lg border border-neutral-gray5 flex items-center justify-center text-neutral-gray1">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </div>
+                <h3 class="text-sm font-bold text-neutral-black2">Confirmar Reserva</h3>
+              </div>
+              <span class="text-[11px] font-bold text-brand-primary bg-brand-primaryLight px-2 py-0.5 rounded-md">Paso 3 de 4</span>
+            </div>
+
+            <!-- Contenido Resumen -->
+            <div class="flex-1 px-5 py-3.5 space-y-3 bg-slate-50/70 overflow-y-auto">
+              <!-- Banner Alerta Bloqueo Temporal (Color Pendiente #E2B93B) -->
+              <div class="bg-amber-50 border border-status-pending p-3 rounded-xl flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-status-pending text-white flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="timer" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-[11px] font-bold text-neutral-black2">Cupo bloqueado temporalmente</p>
+                  <p class="text-xs font-extrabold text-amber-700">Tiempo restante: 02:58 min</p>
+                </div>
+              </div>
+
+              <!-- Tarjeta Detalles de la Cita -->
+              <div class="bg-white p-4 rounded-2xl border border-neutral-gray5 shadow-sm space-y-2.5">
+                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                  <span class="text-[11px] font-bold uppercase text-brand-primary">Datos de la cita</span>
+                  <span class="text-[10px] font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Pendiente</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <p class="text-[10px] text-neutral-gray3">Especialidad</p>
+                    <p class="font-bold text-neutral-black2">Cardiología</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] text-neutral-gray3">Médico</p>
+                    <p class="font-bold text-neutral-black2">Dr. Roberto Flores</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] text-neutral-gray3">Fecha y Hora</p>
+                    <p class="font-bold text-neutral-black2">28 Nov · 08:30 AM</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] text-neutral-gray3">Consultorio</p>
+                    <p class="font-bold text-neutral-black2">Piso 2 · Cons. 204</p>
+                  </div>
+                </div>
+                <div class="pt-1 border-t border-slate-100">
+                  <p class="text-[10px] text-neutral-gray3">Establecimiento</p>
+                  <p class="text-xs font-semibold text-neutral-gray1">H. N. Adolfo Guevara Velasco - Cusco</p>
+                </div>
+              </div>
+
+              <!-- Indicaciones Médicas -->
+              <div class="bg-blue-50/70 border border-status-info/30 p-3 rounded-xl">
+                <p class="text-[11px] font-bold text-status-info flex items-center gap-1">
+                  <i data-lucide="info" class="w-3.5 h-3.5"></i> Preparación para atención:
+                </p>
+                <p class="text-[11px] text-neutral-gray1 mt-1 leading-relaxed">
+                  Acudir 20 minutos antes con DNI físico y <strong>ayuno de 8 horas</strong> para evaluación cardiológica.
+                </p>
+              </div>
+            </div>
+
+            <!-- Botones Confirmar / Cancelar (Style Guide 08) -->
+            <div class="p-4 bg-white border-t border-neutral-gray5 space-y-2">
+              <button onclick="showToast('¡Cita Confirmada!', 'Ticket QR generado exitosamente.')" class="w-full bg-brand-primary text-white font-bold text-xs py-3 rounded-xl shadow-md shadow-brand-primary/20">
+                Confirmar Reserva
+              </button>
+              <button class="w-full border border-neutral-gray5 text-neutral-gray2 font-semibold text-xs py-2.5 rounded-xl">
+                Cancelar y liberar cupo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FLECHA AUTOFLOW 4 -> 5 -->
+        <div class="self-center flex flex-col items-center px-1 mt-8">
+          <span class="text-[10px] font-bold bg-white text-brand-primaryDark border border-brand-primary px-2 py-0.5 rounded-full mb-1.5 shadow-sm whitespace-nowrap">Tap: Confirmar</span>
+          <svg width="72" height="24" viewBox="0 0 72 24" fill="none">
+            <circle cx="5" cy="12" r="4" fill="#00C8B3"/>
+            <path d="M9 12H64" stroke="#00C8B3" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <path d="M59 6L67 12L59 18" stroke="#00C8B3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- ==================== PANTALLA 05 ==================== -->
+        <div class="flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-bold text-neutral-gray2 flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-md bg-status-confirmed text-white text-[11px] flex items-center justify-center">05</span>
+              Comprobante Digital QR
+            </span>
+            <span class="text-[10px] font-medium text-neutral-gray3">360 × 740</span>
+          </div>
+
+          <div class="phone-frame">
+            <!-- Status Bar -->
+            <div class="bg-white px-6 pt-3 pb-2 flex justify-between items-center text-[11px] font-semibold text-neutral-black2">
+              <span>9:45</span>
+              <div class="w-20 h-4 bg-neutral-black2 rounded-full"></div>
+              <div class="flex items-center gap-1">
+                <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                <i data-lucide="battery-full" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+
+            <!-- Contenido Ticket QR -->
+            <div class="flex-1 px-5 py-4 flex flex-col justify-between bg-slate-50">
+              <div class="bg-white rounded-3xl border border-neutral-gray5 shadow-sm p-5 text-center relative">
+                <!-- Check Confirmada (Style Guide 10) -->
+                <div class="w-12 h-12 rounded-full bg-status-confirmed text-white mx-auto flex items-center justify-center shadow-md shadow-green-500/25 mb-2.5">
+                  <i data-lucide="check" class="w-6 h-6 stroke-[3]"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-neutral-black2">¡Cita agendada!</h3>
+                <p class="text-[11px] text-neutral-gray3 mt-0.5">Presenta este código QR en admisión o triaje</p>
+
+                <!-- Código QR SVG Nítido -->
+                <div class="my-4 p-3 bg-white border-2 border-dashed border-brand-primary rounded-2xl inline-block">
+                  <svg width="112" height="112" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100" height="100" fill="white"/>
+                    <!-- Esquinas QR -->
+                    <rect x="8" y="8" width="26" height="26" rx="3" stroke="#1D1D1D" stroke-width="5"/>
+                    <rect x="15" y="15" width="12" height="12" fill="#00C8B3"/>
+                    <rect x="66" y="8" width="26" height="26" rx="3" stroke="#1D1D1D" stroke-width="5"/>
+                    <rect x="73" y="15" width="12" height="12" fill="#00C8B3"/>
+                    <rect x="8" y="66" width="26" height="26" rx="3" stroke="#1D1D1D" stroke-width="5"/>
+                    <rect x="15" y="73" width="12" height="12" fill="#00C8B3"/>
+                    <!-- Matriz central -->
+                    <rect x="42" y="10" width="6" height="6" fill="#1D1D1D"/>
+                    <rect x="52" y="16" width="6" height="12" fill="#1D1D1D"/>
+                    <rect x="42" y="28" width="6" height="6" fill="#1D1D1D"/>
+                    <rect x="10" y="42" width="12" height="6" fill="#1D1D1D"/>
+                    <rect x="28" y="48" width="10" height="6" fill="#1D1D1D"/>
+                    <rect x="44" y="44" width="12" height="12" rx="2" fill="#F2994A"/>
+                    <rect x="62" y="42" width="8" height="8" fill="#1D1D1D"/>
+                    <rect x="78" y="46" width="14" height="6" fill="#1D1D1D"/>
+                    <rect x="44" y="64" width="6" height="12" fill="#1D1D1D"/>
+                    <rect x="56" y="68" width="12" height="6" fill="#1D1D1D"/>
+                    <rect x="74" y="66" width="6" height="14" fill="#1D1D1D"/>
+                    <rect x="84" y="76" width="8" height="16" fill="#1D1D1D"/>
+                    <rect x="44" y="84" width="16" height="8" fill="#1D1D1D"/>
+                    <rect x="66" y="86" width="10" height="6" fill="#1D1D1D"/>
+                  </svg>
+                  <p class="text-xs font-extrabold tracking-widest text-neutral-black2 mt-1.5">CIT-2026-084</p>
+                </div>
+
+                <!-- Resumen compacto -->
+                <div class="bg-slate-50 rounded-xl p-3 text-left text-[11px] space-y-1 border border-neutral-gray5">
+                  <div class="flex justify-between">
+                    <span class="text-neutral-gray3">Paciente:</span>
+                    <span class="font-bold text-neutral-black2">Juan Carlos Pérez</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-neutral-gray3">Especialidad:</span>
+                    <span class="font-bold text-brand-primaryDark">Cardiología (Cons. 204)</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-neutral-gray3">Fecha:</span>
+                    <span class="font-bold text-neutral-black2">Sáb 28 Nov · 08:30 AM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Acciones -->
+              <div class="space-y-2 pt-3">
+                <button onclick="showToast('Descargando Comprobante', 'Ticket_CIT-2026-084.pdf guardado.')" class="w-full bg-brand-primary text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>Descargar Comprobante PDF</span>
+                </button>
+                <button class="w-full bg-brand-secondary text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm">
+                  <i data-lucide="message-square" class="w-4 h-4"></i>
+                  <span>Ver aviso en WhatsApp</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FLECHA AUTOFLOW 5 -> 6 -->
+        <div class="self-center flex flex-col items-center px-1 mt-8">
+          <span class="text-[10px] font-bold bg-white text-brand-secondary border border-brand-secondary px-2 py-0.5 rounded-full mb-1.5 shadow-sm whitespace-nowrap">Webhook 24h antes</span>
+          <svg width="72" height="24" viewBox="0 0 72 24" fill="none">
+            <circle cx="5" cy="12" r="4" fill="#F2994A"/>
+            <path d="M9 12H64" stroke="#F2994A" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <path d="M59 6L67 12L59 18" stroke="#F2994A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- ==================== PANTALLA 06 ==================== -->
+        <div class="flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-bold text-neutral-gray2 flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-md bg-brand-secondary text-white text-[11px] flex items-center justify-center">06</span>
+              Canal WhatsApp Business
+            </span>
+            <span class="text-[10px] font-medium text-neutral-gray3">360 × 740</span>
+          </div>
+
+          <div class="phone-frame">
+            <!-- Header WhatsApp Institucional -->
+            <div class="bg-[#075E54] text-white px-4 pt-3 pb-3">
+              <div class="flex justify-between items-center text-[10px] opacity-80 mb-2">
+                <span>9:00 AM</span>
+                <span>5G · 100%</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-brand-primary font-extrabold text-xs">CS</div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-1">
+                    <span class="text-xs font-bold">CitaSalud Perú</span>
+                    <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-300"></i>
+                  </div>
+                  <p class="text-[10px] text-emerald-100">Cuenta oficial · EsSalud / MINSA</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chat Body -->
+            <div class="flex-1 bg-[#EFEAE2] p-4 space-y-3 overflow-y-auto flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="text-center">
+                  <span class="bg-white/90 text-neutral-gray2 text-[10px] font-semibold px-2.5 py-0.5 rounded-full shadow-sm">
+                    Recordatorio automático · 24h antes
+                  </span>
+                </div>
+
+                <!-- Burbuja Bot CitaSalud -->
+                <div class="bg-white rounded-2xl rounded-tl-none p-3.5 shadow-sm max-w-[92%] text-xs text-neutral-black2 space-y-2 border border-black/5">
+                  <p class="font-bold text-brand-primaryDark">🏥 Recordatorio de Cita Médica</p>
+                  <p class="text-[11px] leading-relaxed text-neutral-gray1">
+                    Hola <strong>Juan Carlos Pérez</strong>, te recordamos tu cita programada para mañana:
+                  </p>
+                  <div class="bg-slate-50 p-2.5 rounded-xl text-[11px] space-y-1 border border-neutral-gray5">
+                    <p>🩺 <strong>Cardiología</strong> — Dr. R. Flores</p>
+                    <p>📅 <strong>Sáb 28 Nov</strong> · 08:30 AM</p>
+                    <p>📍 H. N. Adolfo Guevara (Cons. 204)</p>
+                    <p>🎫 Código: <strong>CIT-2026-084</strong></p>
+                  </div>
+                  <p class="text-[11px] text-neutral-gray2">
+                    Por favor confirma tu asistencia para evitar la liberación automática de tu cupo:
+                  </p>
+
+                  <!-- Botones Interactivos WhatsApp -->
+                  <div class="pt-1 space-y-1.5 border-t border-slate-100">
+                    <button onclick="showToast('Asistencia Confirmada', 'Tu cupo queda asegurado en el sistema.')" class="w-full py-2 rounded-lg bg-status-confirmed/10 text-status-confirmed font-bold text-xs flex items-center justify-center gap-1.5">
+                      <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                      <span>Sí, asistiré</span>
+                    </button>
+                    <button onclick="showToast('Cupo Liberado', 'El turno fue reasignado a Lista de Espera.')" class="w-full py-2 rounded-lg bg-red-50 text-status-error font-semibold text-xs flex items-center justify-center gap-1.5">
+                      <i data-lucide="x-circle" class="w-4 h-4"></i>
+                      <span>Cancelar cita</span>
+                    </button>
+                  </div>
+                  <p class="text-[9px] text-right text-neutral-gray3">09:00 AM ✓✓</p>
+                </div>
+
+                <!-- Respuesta Usuario Simulada -->
+                <div class="bg-[#DCF8C6] rounded-2xl rounded-tr-none p-2.5 px-3.5 shadow-sm max-w-[75%] ml-auto text-xs text-neutral-black2">
+                  <p class="font-medium text-[11px]">Sí, asistiré</p>
+                  <p class="text-[9px] text-right text-neutral-gray2 mt-0.5">09:02 AM ✓✓</p>
+                </div>
+
+                <!-- Confirmación Bot -->
+                <div class="bg-white rounded-2xl rounded-tl-none p-3 shadow-sm max-w-[88%] text-[11px] text-neutral-gray1 border border-black/5">
+                  ✅ <strong>¡Asistencia confirmada!</strong> Recuerda acudir en ayunas de 8h.
+                </div>
+              </div>
+
+              <!-- Input WhatsApp -->
+              <div class="bg-white rounded-full px-3.5 py-2 flex items-center justify-between text-neutral-gray3 text-xs shadow-sm">
+                <span>Escribe un mensaje...</span>
+                <div class="w-7 h-7 rounded-full bg-[#00A884] text-white flex items-center justify-center">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODO 2: PROTOTIPO INTERACTIVO MÓVIL (NAVEGABLE PASO A PASO)           -->
+  <!-- ===================================================================== -->
+  <section id="view-interactive" class="hidden flex-1 py-6 px-4 bg-slate-100">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+      
+      <!-- Panel Izquierdo: Control de Pasos -->
+      <div class="md:col-span-5 bg-white p-5 rounded-2xl border border-neutral-gray5 shadow-sm space-y-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-brand-primary tracking-wider">Simulador Interactivo</span>
+          <h2 class="text-lg font-extrabold text-neutral-black2 mt-0.5">Flujo de Usuario CitaSalud</h2>
+          <p class="text-xs text-neutral-gray3 mt-1">Haz clic en los botones dentro del teléfono o selecciona directamente una pantalla:</p>
+        </div>
+
+        <div class="space-y-2" id="step-buttons">
+          <button onclick="goToStep(1)" data-step="1" class="step-nav-btn w-full text-left p-3 rounded-xl border-2 border-brand-primary bg-brand-primaryLight/50 flex items-center justify-between transition">
+            <div>
+              <p class="text-xs font-bold text-neutral-black2">1. Validación RENIEC / SUSALUD</p>
+              <p class="text-[11px] text-neutral-gray3">Autenticación con DNI 45781234</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-brand-primary"></i>
+          </button>
+
+          <button onclick="goToStep(2)" data-step="2" class="step-nav-btn w-full text-left p-3 rounded-xl border border-neutral-gray5 hover:border-brand-primary flex items-center justify-between transition">
+            <div>
+              <p class="text-xs font-bold text-neutral-black2">2. Dashboard Asegurado</p>
+              <p class="text-[11px] text-neutral-gray3">Estado de seguro activo y accesos</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-gray3"></i>
+          </button>
+
+          <button onclick="goToStep(3)" data-step="3" class="step-nav-btn w-full text-left p-3 rounded-xl border border-neutral-gray5 hover:border-brand-primary flex items-center justify-between transition">
+            <div>
+              <p class="text-xs font-bold text-neutral-black2">3. Selección de Especialidad y Hora</p>
+              <p class="text-[11px] text-neutral-gray3">Cardiología · Dr. Roberto Flores</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-gray3"></i>
+          </button>
+
+          <button onclick="goToStep(4)" data-step="4" class="step-nav-btn w-full text-left p-3 rounded-xl border border-neutral-gray5 hover:border-brand-primary flex items-center justify-between transition">
+            <div>
+              <p class="text-xs font-bold text-neutral-black2">4. Resumen y Bloqueo (3 min)</p>
+              <p class="text-[11px] text-neutral-gray3">Temporizador y pautas de ayuno</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-gray3"></i>
+          </button>
+
+          <button onclick="goToStep(5)" data-step="5" class="step-nav-btn w-full text-left p-3 rounded-xl border border-neutral-gray5 hover:border-brand-primary flex items-center justify-between transition">
+            <div>
+              <p class="text-xs font-bold text-neutral-black2">5. Comprobante Digital QR</p>
+              <p class="text-[11px] text-neutral-gray3">Ticket CIT-2026-084 listo para triaje</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-gray3"></i>
+          </button>
+
+          <button onclick="goToStep(6)" data-step="6" class="step-nav-btn w-full text-left p-3 rounded-xl border border-neutral-gray5 hover:border-brand-secondary flex items-center justify-between transition">
+            <div>
+              <p class="text-xs font-bold text-neutral-black2">6. Canal WhatsApp Business</p>
+              <p class="text-[11px] text-neutral-gray3">Confirmación omnicanal 24h antes</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-brand-secondary"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel Derecho: Teléfono Interactivo -->
+      <div class="md:col-span-7 flex justify-center">
+        <div id="interactive-phone-mount" class="phone-frame">
+          <!-- El contenido se inyecta dinámicamente según el paso seleccionado -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // Estado global del prototipo interactivo
+    const appState = {
+      currentStep: 1,
+      dni: '45781234',
+      specialty: 'Cardiología',
+      timeSlot: '08:30 AM',
+      timerSeconds: 178, // 02:58 min
+      waConfirmed: null
+    };
+
+    // Inicializar iconos Lucide
+    lucide.createIcons();
+
+    // Temporizador en vivo para el bloqueo temporal de 3 minutos
+    setInterval(() => {
+      if (appState.timerSeconds > 0) {
+        appState.timerSeconds--;
+        const mins = String(Math.floor(appState.timerSeconds / 60)).padStart(2, '0');
+        const secs = String(appState.timerSeconds % 60).padStart(2, '0');
+        const el = document.getElementById('live-timer-display');
+        if (el) el.textContent = `${mins}:${secs} min`;
+      }
+    }, 1000);
+
+    // Mostrar notificación elegante (sin alert())
+    function showToast(title, msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.toastTimeout);
+      window.toastTimeout = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    // Cambiar entre Vista Flujo Completo (Figma) y Vista Interactiva Móvil
+    function switchMode(mode) {
+      const viewFlow = document.getElementById('view-flow');
+      const viewInteractive = document.getElementById('view-interactive');
+      const btnFlow = document.getElementById('btn-mode-flow');
+      const btnInt = document.getElementById('btn-mode-interactive');
+
+      if (mode === 'flow') {
+        viewFlow.classList.remove('hidden');
+        viewInteractive.classList.add('hidden');
+        btnFlow.className = 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-brand-primary text-white shadow-sm';
+        btnInt.className = 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-neutral-gray2 hover:text-neutral-black2';
+      } else {
+        viewFlow.classList.add('hidden');
+        viewInteractive.classList.remove('hidden');
+        btnInt.className = 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-brand-primary text-white shadow-sm';
+        btnFlow.className = 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-neutral-gray2 hover:text-neutral-black2';
+        renderInteractiveScreen(appState.currentStep);
+      }
+      lucide.createIcons();
+    }
+
+    // Navegar a un paso en el modo interactivo
+    function goToStep(step) {
+      appState.currentStep = step;
+      document.querySelectorAll('.step-nav-btn').forEach(btn => {
+        const s = Number(btn.getAttribute('data-step'));
+        if (s === step) {
+          btn.className = 'step-nav-btn w-full text-left p-3 rounded-xl border-2 border-brand-primary bg-brand-primaryLight/60 flex items-center justify-between transition';
+        } else {
+          btn.className = 'step-nav-btn w-full text-left p-3 rounded-xl border border-neutral-gray5 hover:border-brand-primary flex items-center justify-between transition bg-white';
+        }
+      });
+      renderInteractiveScreen(step);
+      lucide.createIcons();
+    }
+
+    function selectSpecialty(spec) {
+      appState.specialty = spec;
+      renderInteractiveScreen(3);
+      lucide.createIcons();
+    }
+
+    function selectTime(time) {
+      appState.timeSlot = time;
+      renderInteractiveScreen(3);
+      lucide.createIcons();
+    }
+
+    function respondWhatsApp(confirmed) {
+      appState.waConfirmed = confirmed;
+      renderInteractiveScreen(6);
+      lucide.createIcons();
+      if (confirmed) {
+        showToast('Asistencia Confirmada', 'Cita CIT-2026-084 ratificada por WhatsApp.');
+      } else {
+        showToast('Cita Cancelada', 'Cupo liberado automáticamente a Lista de Espera.');
+      }
+    }
+
+    // Renderizar la pantalla actual dentro del teléfono interactivo
+    function renderInteractiveScreen(step) {
+      const mount = document.getElementById('interactive-phone-mount');
+      const statusBar = `
+        <div class="bg-white px-6 pt-3 pb-2 flex justify-between items-center text-[11px] font-semibold text-neutral-black2">
+          <span>9:4${step}</span>
+          <div class="w-20 h-4 bg-neutral-black2 rounded-full"></div>
+          <div class="flex items-center gap-1">
+            <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+            <i data-lucide="battery-full" class="w-3.5 h-3.5"></i>
+          </div>
+        </div>
+      `;
+
+      if (step === 1) {
+        mount.innerHTML = `
+          ${statusBar}
+          <div class="flex-1 px-5 py-4 flex flex-col justify-between bg-white">
+            <div>
+              <div class="flex flex-col items-center text-center mt-2 mb-5">
+                <svg width="54" height="54" viewBox="0 0 48 48" fill="none">
+                  <rect x="4" y="10" width="32" height="32" rx="7" stroke="#00C8B3" stroke-width="3.5" fill="#FFFFFF"/>
+                  <path d="M13 6V13M27 6V13" stroke="#00C8B3" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M20 20V32M14 26H26" stroke="#00C8B3" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M14 26H17.5L19 22.5L21 29.5L22.5 26H26" stroke="#F2994A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="27" y="4" width="17" height="13" rx="5" fill="#F2994A"/>
+                  <circle cx="32.5" cy="10.5" r="1.3" fill="white"/>
+                  <circle cx="35.5" cy="10.5" r="1.3" fill="white"/>
+                  <circle cx="38.5" cy="10.5" r="1.3" fill="white"/>
+                </svg>
+                <div class="flex items-center gap-1.5 mt-2">
+                  <span class="text-2xl font-extrabold text-neutral-black2 tracking-tight">CitaSalud</span>
+                  <span class="bg-brand-secondary text-white text-xs font-bold px-2.5 py-0.5 rounded-full">Perú</span>
+                </div>
+                <p class="text-xs text-neutral-gray3 mt-1">Red Pública de Salud · EsSalud / MINSA</p>
+              </div>
+              <div class="mb-4">
+                <h2 class="text-lg font-bold text-neutral-black2">Ingresa a tu portal de citas</h2>
+                <p class="text-xs text-neutral-gray3 mt-1">Validación en tiempo real con RENIEC y SUSALUD.</p>
+              </div>
+              <div class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-neutral-gray1 mb-1">Tipo de documento</label>
+                  <select class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-gray5 bg-slate-50 text-xs font-medium text-neutral-black2">
+                    <option>DNI - Documento Nacional de Identidad</option>
+                    <option>CE - Carné de Extranjería</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-neutral-gray1 mb-1">Número de DNI</label>
+                  <input type="text" value="${appState.dni}" oninput="appState.dni = this.value" maxlength="8" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-status-confirmed bg-white text-sm font-bold text-neutral-black2 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-neutral-gray1 mb-1">Asegurado identificado</label>
+                  <div class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-gray5 bg-slate-50 text-xs font-semibold text-neutral-gray1 flex items-center gap-2">
+                    <i data-lucide="user-check" class="w-4 h-4 text-brand-primary"></i>
+                    <span>Juan Carlos Pérez Gómez</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4">
+              <button onclick="goToStep(2); showToast('Identidad Validada', 'Seguro EsSalud Activo en Cusco.');" class="w-full bg-brand-primary hover:bg-brand-primaryDark text-white font-bold text-sm py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                <span>Validar Identidad y Seguro</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (step === 2) {
+        mount.innerHTML = `
+          ${statusBar}
+          <div class="px-5 py-2.5 bg-white flex items-center justify-between border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-full bg-brand-primary text-white font-bold text-xs flex items-center justify-center">JC</div>
+              <div>
+                <p class="text-[11px] text-neutral-gray3">Bienvenido,</p>
+                <h3 class="text-sm font-bold text-neutral-black2 leading-none">Hola, Juan Carlos</h3>
+              </div>
+            </div>
+            <button onclick="goToStep(6)" class="relative p-2 rounded-full bg-slate-50 border border-neutral-gray5 cursor-pointer" title="Ver avisos WhatsApp">
+              <i data-lucide="bell" class="w-4 h-4 text-neutral-gray1"></i>
+              <span class="w-2 h-2 rounded-full bg-brand-secondary absolute top-1.5 right-1.5"></span>
+            </button>
+          </div>
+          <div class="flex-1 px-5 py-3.5 space-y-3.5 bg-slate-50/70 overflow-y-auto">
+            <div class="bg-status-confirmed text-white p-3.5 rounded-2xl shadow-sm">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">Seguro EsSalud: ACTIVO</span>
+                <i data-lucide="badge-check" class="w-4 h-4 text-white"></i>
+              </div>
+              <p class="text-xs font-bold mt-1">H. N. Adolfo Guevara Velasco</p>
+              <p class="text-[11px] text-green-100">Red Asistencial Cusco · DNI ${appState.dni}</p>
+            </div>
+
+            <div class="bg-gradient-to-r from-brand-primary to-teal-500 text-white p-4 rounded-2xl relative overflow-hidden shadow-sm">
+              <div class="relative z-10 max-w-[80%]">
+                <h4 class="font-bold text-sm leading-snug">Cuida tu salud sin colas presenciales</h4>
+                <p class="text-[11px] text-teal-50 mt-1">Elige especialidad, médico y confirma en 3 pasos.</p>
+                <button onclick="goToStep(3)" class="mt-2.5 bg-brand-secondary hover:opacity-95 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow cursor-pointer">
+                  Agendar cita ahora
+                </button>
+              </div>
+              <i data-lucide="calendar-heart" class="w-16 h-16 text-white/20 absolute -right-2 -bottom-2"></i>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-neutral-gray1 mb-2">Servicios disponibles</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="goToStep(3)" class="bg-white p-2.5 rounded-xl border-2 border-brand-primary text-center shadow-sm cursor-pointer">
+                  <div class="w-8 h-8 rounded-lg bg-brand-primaryLight text-brand-primary mx-auto flex items-center justify-center mb-1">
+                    <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                  </div>
+                  <p class="text-[11px] font-bold text-neutral-black2 leading-tight">Agendar Cita</p>
+                </button>
+                <button onclick="goToStep(5)" class="bg-white p-2.5 rounded-xl border border-neutral-gray5 text-center cursor-pointer">
+                  <div class="w-8 h-8 rounded-lg bg-blue-50 text-status-info mx-auto flex items-center justify-center mb-1">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                  </div>
+                  <p class="text-[11px] font-semibold text-neutral-gray1 leading-tight">Mis Citas</p>
+                </button>
+                <button onclick="showToast('Lista de Espera', 'Tienes 0 solicitudes en cola prioritaria.')" class="bg-white p-2.5 rounded-xl border border-neutral-gray5 text-center cursor-pointer">
+                  <div class="w-8 h-8 rounded-lg bg-brand-secondaryLight text-brand-secondary mx-auto flex items-center justify-center mb-1">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                  </div>
+                  <p class="text-[11px] font-semibold text-neutral-gray1 leading-tight">Lista Espera</p>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-neutral-gray5 shadow-sm flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-bold text-status-confirmed bg-green-50 px-2 py-0.5 rounded">Confirmada</span>
+                <p class="text-xs font-bold text-neutral-black2 mt-1">Medicina General</p>
+                <p class="text-[11px] text-neutral-gray3">Dra. Laura Ruiz · 04 Dic, 09:00 AM</p>
+              </div>
+              <button onclick="goToStep(5)" class="bg-brand-primary text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer">Ver QR</button>
+            </div>
+          </div>
+        `;
+      } else if (step === 3) {
+        const specs = ['Cardiología', 'Med. General', 'Pediatría'];
+        const times = ['08:30 AM', '09:00 AM', '10:30 AM'];
+        mount.innerHTML = `
+          ${statusBar}
+          <div class="px-5 py-2.5 bg-white border-b border-slate-100 flex items-center gap-3">
+            <button onclick="goToStep(2)" class="w-7 h-7 rounded-lg border border-neutral-gray5 flex items-center justify-center text-neutral-gray1 cursor-pointer">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <h3 class="text-sm font-bold text-neutral-black2">Reservar Cita Médica</h3>
+          </div>
+          <div class="px-5 py-2.5 bg-slate-50 border-b border-neutral-gray5">
+            <div class="flex items-center justify-between text-[11px] font-semibold mb-1.5">
+              <span class="text-brand-primary">1. Servicio</span>
+              <span class="text-brand-primary">2. Horario</span>
+              <span class="text-neutral-gray3">3. Confirmar</span>
+            </div>
+            <div class="w-full h-1.5 bg-neutral-gray5 rounded-full overflow-hidden">
+              <div class="w-2/3 h-full bg-brand-primary rounded-full"></div>
+            </div>
+          </div>
+          <div class="flex-1 px-5 py-3 space-y-3 bg-white overflow-y-auto">
+            <div>
+              <label class="block text-[11px] font-bold text-neutral-gray1 mb-1">Selecciona especialidad</label>
+              <div class="flex gap-1.5 overflow-x-auto pb-1">
+                ${specs.map(s => `
+                  <button onclick="selectSpecialty('${s}')" class="${appState.specialty === s ? 'bg-brand-primary text-white font-bold' : 'bg-slate-100 text-neutral-gray2 font-medium'} text-[11px] px-3 py-1.5 rounded-full whitespace-nowrap cursor-pointer">
+                    ${s}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="p-3 rounded-xl border border-neutral-gray5 bg-slate-50/60">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-bold text-brand-primary">Noviembre 2026</span>
+                <span class="text-[10px] font-semibold text-neutral-gray3">Sáb 28 seleccionado</span>
+              </div>
+              <div class="grid grid-cols-7 text-center text-[10px] font-bold text-brand-primary mb-1">
+                <span>D</span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span>
+              </div>
+              <div class="grid grid-cols-7 text-center text-[11px] gap-y-1 text-neutral-gray1">
+                <span class="text-neutral-gray4">22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+                <span class="w-6 h-6 mx-auto rounded-full bg-brand-primary text-white font-bold flex items-center justify-center">28</span>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl border-2 border-brand-primary bg-white shadow-sm">
+              <div class="flex items-center gap-3 mb-2.5">
+                <div class="w-10 h-10 rounded-full bg-teal-100 text-brand-primaryDark font-extrabold text-xs flex items-center justify-center">RF</div>
+                <div>
+                  <p class="text-xs font-bold text-neutral-black2">Dr. Roberto Flores</p>
+                  <p class="text-[11px] text-neutral-gray3">${appState.specialty} · Consultorio 204</p>
+                </div>
+              </div>
+              <p class="text-[10px] font-bold text-neutral-gray2 uppercase mb-1.5">Turnos disponibles:</p>
+              <div class="grid grid-cols-3 gap-1.5">
+                ${times.map(t => `
+                  <button onclick="selectTime('${t}')" class="${appState.timeSlot === t ? 'bg-brand-primary text-white font-bold shadow-sm' : 'border border-brand-primary text-brand-primary font-semibold'} text-[11px] py-2 rounded-lg cursor-pointer">
+                    ${t}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="p-4 bg-white border-t border-neutral-gray5">
+            <button onclick="goToStep(4); showToast('Cupo Bloqueado', 'Tienes 3 minutos para confirmar tu cita.');" class="w-full bg-brand-primary text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>Continuar con ${appState.timeSlot}</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      } else if (step === 4) {
+        const mins = String(Math.floor(appState.timerSeconds / 60)).padStart(2, '0');
+        const secs = String(appState.timerSeconds % 60).padStart(2, '0');
+        mount.innerHTML = `
+          ${statusBar}
+          <div class="px-5 py-2.5 bg-white border-b border-slate-100 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <button onclick="goToStep(3)" class="w-7 h-7 rounded-lg border border-neutral-gray5 flex items-center justify-center text-neutral-gray1 cursor-pointer">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <h3 class="text-sm font-bold text-neutral-black2">Confirmar Reserva</h3>
+            </div>
+            <span class="text-[11px] font-bold text-brand-primary bg-brand-primaryLight px-2 py-0.5 rounded-md">Paso 3 de 4</span>
+          </div>
+          <div class="flex-1 px-5 py-3.5 space-y-3 bg-slate-50/70 overflow-y-auto">
+            <div class="bg-amber-50 border border-status-pending p-3 rounded-xl flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-status-pending text-white flex items-center justify-center flex-shrink-0">
+                <i data-lucide="timer" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[11px] font-bold text-neutral-black2">Cupo bloqueado temporalmente</p>
+                <p class="text-xs font-extrabold text-amber-700">Tiempo restante: <span id="live-timer-display">${mins}:${secs} min</span></p>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-neutral-gray5 shadow-sm space-y-2.5">
+              <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                <span class="text-[11px] font-bold uppercase text-brand-primary">Datos de la cita</span>
+                <span class="text-[10px] font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Pendiente</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <p class="text-[10px] text-neutral-gray3">Especialidad</p>
+                  <p class="font-bold text-neutral-black2">${appState.specialty}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-neutral-gray3">Médico</p>
+                  <p class="font-bold text-neutral-black2">Dr. Roberto Flores</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-neutral-gray3">Fecha y Hora</p>
+                  <p class="font-bold text-neutral-black2">28 Nov · ${appState.timeSlot}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-neutral-gray3">Consultorio</p>
+                  <p class="font-bold text-neutral-black2">Piso 2 · Cons. 204</p>
+                </div>
+              </div>
+            </div>
+            <div class="bg-blue-50/70 border border-status-info/30 p-3 rounded-xl">
+              <p class="text-[11px] font-bold text-status-info flex items-center gap-1">
+                <i data-lucide="info" class="w-3.5 h-3.5"></i> Preparación para atención:
+              </p>
+              <p class="text-[11px] text-neutral-gray1 mt-1 leading-relaxed">
+                Acudir 20 minutos antes con DNI físico y <strong>ayuno de 8 horas</strong>.
+              </p>
+            </div>
+          </div>
+          <div class="p-4 bg-white border-t border-neutral-gray5 space-y-2">
+            <button onclick="goToStep(5); showToast('¡Cita Confirmada!', 'Comprobante QR generado con éxito.');" class="w-full bg-brand-primary text-white font-bold text-xs py-3 rounded-xl shadow-md cursor-pointer">
+              Confirmar Reserva
+            </button>
+            <button onclick="goToStep(2); showToast('Reserva Cancelada', 'El horario volvió a estar disponible.');" class="w-full border border-neutral-gray5 text-neutral-gray2 font-semibold text-xs py-2.5 rounded-xl cursor-pointer">
+              Cancelar y liberar cupo
+            </button>
+          </div>
+        `;
+      } else if (step === 5) {
+        mount.innerHTML = `
+          ${statusBar}
+          <div class="flex-1 px-5 py-4 flex flex-col justify-between bg-slate-50">
+            <div class="bg-white rounded-3xl border border-neutral-gray5 shadow-sm p-5 text-center">
+              <div class="w-12 h-12 rounded-full bg-status-confirmed text-white mx-auto flex items-center justify-center shadow-md mb-2.5">
+                <i data-lucide="check" class="w-6 h-6 stroke-[3]"></i>
+              </div>
+              <h3 class="text-lg font-extrabold text-neutral-black2">¡Cita agendada!</h3>
+              <p class="text-[11px] text-neutral-gray3 mt-0.5">Presenta este código QR en admisión o triaje</p>
+              <div class="my-4 p-3 bg-white border-2 border-dashed border-brand-primary rounded-2xl inline-block">
+                <svg width="112" height="112" viewBox="0 0 100 100" fill="none">
+                  <rect width="100" height="100" fill="white"/>
+                  <rect x="8" y="8" width="26" height="26" rx="3" stroke="#1D1D1D" stroke-width="5"/>
+                  <rect x="15" y="15" width="12" height="12" fill="#00C8B3"/>
+                  <rect x="66" y="8" width="26" height="26" rx="3" stroke="#1D1D1D" stroke-width="5"/>
+                  <rect x="73" y="15" width="12" height="12" fill="#00C8B3"/>
+                  <rect x="8" y="66" width="26" height="26" rx="3" stroke="#1D1D1D" stroke-width="5"/>
+                  <rect x="15" y="73" width="12" height="12" fill="#00C8B3"/>
+                  <rect x="42" y="10" width="6" height="6" fill="#1D1D1D"/>
+                  <rect x="52" y="16" width="6" height="12" fill="#1D1D1D"/>
+                  <rect x="44" y="44" width="12" height="12" rx="2" fill="#F2994A"/>
+                  <rect x="62" y="42" width="8" height="8" fill="#1D1D1D"/>
+                  <rect x="44" y="64" width="6" height="12" fill="#1D1D1D"/>
+                  <rect x="74" y="66" width="6" height="14" fill="#1D1D1D"/>
+                  <rect x="44" y="84" width="16" height="8" fill="#1D1D1D"/>
+                </svg>
+                <p class="text-xs font-extrabold tracking-widest text-neutral-black2 mt-1.5">CIT-2026-084</p>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 text-left text-[11px] space-y-1 border border-neutral-gray5">
+                <div class="flex justify-between">
+                  <span class="text-neutral-gray3">Paciente:</span>
+                  <span class="font-bold text-neutral-black2">Juan Carlos Pérez</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-neutral-gray3">Especialidad:</span>
+                  <span class="font-bold text-brand-primaryDark">${appState.specialty} (Cons. 204)</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-neutral-gray3">Fecha:</span>
+                  <span class="font-bold text-neutral-black2">Sáb 28 Nov · ${appState.timeSlot}</span>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-2 pt-3">
+              <button onclick="showToast('PDF Descargado', 'Comprobante_CIT-2026-084.pdf guardado.')" class="w-full bg-brand-primary text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Descargar Comprobante PDF</span>
+              </button>
+              <button onclick="goToStep(6)" class="w-full bg-brand-secondary text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="message-square" class="w-4 h-4"></i>
+                <span>Simular Recordatorio WhatsApp (24h antes)</span>
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (step === 6) {
+        let replyHtml = '';
+        if (appState.waConfirmed === true) {
+          replyHtml = `
+            <div class="bg-[#DCF8C6] rounded-2xl rounded-tr-none p-2.5 px-3.5 shadow-sm max-w-[75%] ml-auto text-xs text-neutral-black2">
+              <p class="font-medium text-[11px]">Sí, asistiré</p>
+              <p class="text-[9px] text-right text-neutral-gray2 mt-0.5">09:02 AM ✓✓</p>
+            </div>
+            <div class="bg-white rounded-2xl rounded-tl-none p-3 shadow-sm max-w-[88%] text-[11px] text-neutral-gray1 border border-black/5">
+              ✅ <strong>¡Asistencia confirmada!</strong> Tu cupo está asegurado. Recuerda acudir en ayunas de 8h.
+            </div>
+          `;
+        } else if (appState.waConfirmed === false) {
+          replyHtml = `
+            <div class="bg-[#DCF8C6] rounded-2xl rounded-tr-none p-2.5 px-3.5 shadow-sm max-w-[75%] ml-auto text-xs text-neutral-black2">
+              <p class="font-medium text-[11px]">Cancelar cita</p>
+              <p class="text-[9px] text-right text-neutral-gray2 mt-0.5">09:02 AM ✓✓</p>
+            </div>
+            <div class="bg-white rounded-2xl rounded-tl-none p-3 shadow-sm max-w-[88%] text-[11px] text-neutral-gray1 border border-black/5">
+              🔄 <strong>Cita cancelada.</strong> El cupo fue liberado automáticamente a la Lista de Espera.
+            </div>
+          `;
+        }
+
+        mount.innerHTML = `
+          <div class="bg-[#075E54] text-white px-4 pt-3 pb-3">
+            <div class="flex justify-between items-center text-[10px] opacity-80 mb-2">
+              <span>9:00 AM</span>
+              <span>5G · 100%</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button onclick="goToStep(2)" class="cursor-pointer"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+              <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-brand-primary font-extrabold text-xs">CS</div>
+              <div class="flex-1">
+                <div class="flex items-center gap-1">
+                  <span class="text-xs font-bold">CitaSalud Perú</span>
+                  <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-300"></i>
+                </div>
+                <p class="text-[10px] text-emerald-100">Cuenta oficial · EsSalud / MINSA</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex-1 bg-[#EFEAE2] p-4 space-y-3 overflow-y-auto flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="text-center">
+                <span class="bg-white/90 text-neutral-gray2 text-[10px] font-semibold px-2.5 py-0.5 rounded-full shadow-sm">
+                  Recordatorio automático · 24h antes
+                </span>
+              </div>
+              <div class="bg-white rounded-2xl rounded-tl-none p-3.5 shadow-sm max-w-[92%] text-xs text-neutral-black2 space-y-2 border border-black/5">
+                <p class="font-bold text-brand-primaryDark">🏥 Recordatorio de Cita Médica</p>
+                <p class="text-[11px] leading-relaxed text-neutral-gray1">
+                  Hola <strong>Juan Carlos Pérez</strong>, te recordamos tu cita para mañana:
+                </p>
+                <div class="bg-slate-50 p-2.5 rounded-xl text-[11px] space-y-1 border border-neutral-gray5">
+                  <p>🩺 <strong>${appState.specialty}</strong> — Dr. R. Flores</p>
+                  <p>📅 <strong>Sáb 28 Nov</strong> · ${appState.timeSlot}</p>
+                  <p>🎫 Código: <strong>CIT-2026-084</strong></p>
+                </div>
+                <div class="pt-1 space-y-1.5 border-t border-slate-100">
+                  <button onclick="respondWhatsApp(true)" class="w-full py-2 rounded-lg bg-status-confirmed/10 hover:bg-status-confirmed/20 text-status-confirmed font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>Sí, asistiré</span>
+                  </button>
+                  <button onclick="respondWhatsApp(false)" class="w-full py-2 rounded-lg bg-red-50 hover:bg-red-100 text-status-error font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="x-circle" class="w-4 h-4"></i>
+                    <span>Cancelar cita</span>
+                  </button>
+                </div>
+              </div>
+              ${replyHtml}
+            </div>
+            <div class="bg-white rounded-full px-3.5 py-2 flex items-center justify-between text-neutral-gray3 text-xs shadow-sm">
+              <span>Selecciona una opción arriba...</span>
+              <div class="w-7 h-7 rounded-full bg-[#00A884] text-white flex items-center justify-center">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
